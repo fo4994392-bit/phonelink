@@ -27,7 +27,7 @@ jobs:
       - name: Install stable build tools
         run: |
           SDK=$HOME/.buildozer/android/platform/android-sdk
-          yes | $SDK/tools/bin/sdkmanager --sdk_root=$SDK "build-tools;34.0.0" "platform-tools" "platforms;android-31"
+          yes | $SDK/tools/bin/sdkmanager --sdk_root=$SDK "build-tools;34.0.0" "platform-tools" "platforms;android-33"
           sed -i '/^\[app\]/a android.skip_update = True' buildozer.spec
       - name: Build APK
         run: yes | buildozer android debug
