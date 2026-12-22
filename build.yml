@@ -1,0 +1,27 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  exe:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install pyinstaller mss "numpy<2" soundcard pillow pynput cryptography
+      - run: pyinstaller --onefile --noconsole --name RemoteLink pc.py
+      - run: pyinstaller --onefile --name Relay relay.py
+      - uses: actions/upload-artifact@v4
+        with: {name: windows, path: dist/*.exe}
+  apk:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.11"}
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: "17"}
+      - run: sudo apt-get update && sudo apt-get install -y zip unzip autoconf automake libtool libltdl-dev pkg-config zlib1g-dev libncurses-dev cmake libffi-dev libssl-dev
+      - run: pip install buildozer "cython<3.1" setuptools
+      - run: buildozer android debug
+      - uses: actions/upload-artifact@v4
+        with: {name: android, path: bin/*.apk}
